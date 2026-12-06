@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Pilgrimage.Abstractions/Pilgrimage.Abstractions.csproj" Id="6134d537-0dbf-4c0b-9184-57ed791febc3" />
+  <Project Path="Pilgrimage.Tests/Pilgrimage.Tests.csproj" />
+  <Project Path="Pilgrimage/Pilgrimage.csproj" />
+</Solution>

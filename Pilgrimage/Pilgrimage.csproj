@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>15</LangVersion>
+  </PropertyGroup>
+
+	<PropertyGroup Label="NuGet">
+		<PackageId>Pilgrimage</PackageId>
+		<Authors>Simon Jefferies</Authors>
+		<Company>Simon Jefferies</Company>
+		<Description>RPG game systems for .NET: quests with prerequisites, item requirements, up-front items, listed and hidden rewards and repeat rules; bag-and-slot inventories with item stacking; experience and levels; and a mailbox for rewards that don't fit.</Description>
+		<PackageTags>gamedev;rpg;quests;inventory;levels;monogame</PackageTags>
+		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+		<Title>Pilgrimage</Title>
+	</PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MinVer" Version="8.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Polyfills" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Pilgrimage.Abstractions\Pilgrimage.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,36 @@
+<Project>
+
+	<!-- Shared by every project in the repository. Per-package details (PackageId, Description, Tags) live in each .csproj.
+	     Versions come from git tags via MinVer, so there's no <Version> here. -->
+
+	<PropertyGroup Label="NuGet">
+		<Authors>OliveGameStudio</Authors>
+		<Company>OliveGameStudio</Company>
+		<Copyright>Copyright (c) OliveGameStudio</Copyright>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageProjectUrl>https://github.com/olivegamestudio/Pilgrimage</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/olivegamestudio/Pilgrimage.git</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+	</PropertyGroup>
+
+	<PropertyGroup Label="Build quality">
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>$(NoWarn);CS1591</NoWarn>
+		<Deterministic>true</Deterministic>
+		<IncludeSymbols>true</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+		<PublishRepositoryUrl>true</PublishRepositoryUrl>
+		<EmbedUntrackedSources>true</EmbedUntrackedSources>
+	</PropertyGroup>
+
+	<!-- Reproducible builds when packing on CI (GitHub Actions sets GITHUB_ACTIONS=true). -->
+	<PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+		<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+	</PropertyGroup>
+
+	<ItemGroup Condition="'$(IsPackable)' != 'false'">
+		<None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+	</ItemGroup>
+
+</Project>
